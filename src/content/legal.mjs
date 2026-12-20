@@ -31,10 +31,10 @@ export const legal = {
 <p>By using ${B} you agree to these terms.</p>
 <h2>The service</h2>
 <p>${B} provides missed-call text-back, AI receptionist, review request and related services to businesses. Features vary by plan.</p>
-<h2>Trial, billing and cancellation</h2>
-<p>New clients receive a ${C.trialDays}-day free trial. After the trial, plans renew monthly until cancelled. You can cancel any time by emailing <a href="mailto:${C.email}">${C.email}</a>; cancellation takes effect at the end of the current billing period. Usage beyond included AI minutes is billed at the rate shown on our website.</p>
+<h2>Billing and cancellation</h2>
+<p>Plans are billed monthly in advance, starting at signup, and renew monthly until cancelled. You can cancel any time by emailing <a href="mailto:${C.email}">${C.email}</a>; cancellation takes effect at the end of the current billing period. Usage beyond included AI minutes is billed at the rate shown on our website.</p>
 <h2>Guarantee</h2>
-<p>If, in your first 30 paid days, the service does not recover revenue greater than your monthly fee as shown by your recovered-calls report and your confirmation of booked jobs, we will refund that month’s fee upon request within 15 days of the period ending.</p>
+<p>If you are not satisfied within the first 30 days after your first payment, email us and we will refund your first month’s fee in full. Setup fees, if charged, are refunded on the same terms.</p>
 <h2>Your responsibilities</h2>
 <p>You agree to use the service lawfully, including complying with applicable telemarketing, privacy and messaging laws, to provide accurate business information, and not to use the service to send unsolicited marketing messages.</p>
 <h2>AI disclosure</h2>
@@ -51,7 +51,7 @@ export const legal = {
     desc: `Terms for text messages sent by ${B} and on behalf of ${B} clients.`,
     body: `
 <h2>Program description</h2>
-<p><strong>${B} account messages:</strong> when you opt in on our website, ${B} sends texts about your trial, setup appointments and account.</p>
+<p><strong>${B} account messages:</strong> when you opt in on our website, ${B} sends texts about your account, setup appointments and account.</p>
 <p><strong>Missed-call replies for our clients:</strong> when you call a business that uses ${B} and the call is not answered, you may receive a text from that business in reply to your call, to help schedule the service you called about.</p>
 <h2>Message frequency</h2>
 <p>Message frequency varies based on your conversation. Message and data rates may apply.</p>

@@ -79,15 +79,18 @@
       const btn = $('button[type=submit]', form); const data = Object.fromEntries(new FormData(form));
       data.page = location.pathname; data.ts = new Date().toISOString();
       btn.disabled = true; btn.firstChild.textContent = 'Sending… ';
+      const pay = CK.stripe && CK.stripe[data.plan || 'growth'] || (CK.stripe && CK.stripe.growth);
+      const toCheckout = () => { const u = new URL(pay); if (data.email) u.searchParams.set('prefilled_email', data.email); u.searchParams.set('client_reference_id', (data.business || '').replace(/[^\w-]/g, '_').slice(0, 200)); location.href = u.toString(); };
+      if (pay && !CK.formEndpoint) { form.classList.add('is-sent'); return toCheckout(); }
       try {
         if (!CK.formEndpoint) throw new Error('no endpoint');
         const r = await fetch(CK.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
         if (!r.ok) throw new Error(r.status);
         form.classList.add('is-sent');
-        if (CK.bookingUrl) setTimeout(() => location.href = CK.bookingUrl, 1400);
+        if (pay) setTimeout(toCheckout, 600); else if (CK.bookingUrl) setTimeout(() => location.href = CK.bookingUrl, 1400);
       } catch {
         const body = Object.entries(data).map(([k, v]) => `${k}: ${v}`).join('\n');
-        location.href = `mailto:${CK.email}?subject=${encodeURIComponent('New trial request: ' + (data.business || ''))}&body=${encodeURIComponent(body)}`;
+        location.href = `mailto:${CK.email}?subject=${encodeURIComponent('New signup: ' + (data.business || ''))}&body=${encodeURIComponent(body)}`;
         form.classList.add('is-sent');
       }
     });

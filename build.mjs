@@ -9,7 +9,10 @@ import { homeFaq } from './src/content/faq.mjs';
 import { legal } from './src/content/legal.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
-const OUT = join(ROOT, 'dist');
+const OUT = join(ROOT, process.env.OUT || 'dist');
+// Optional sub-path hosting (e.g. GitHub Pages project site): BASE=/callkeep SITE_URL=https://user.github.io/callkeep node build.mjs
+const BASE = (process.env.BASE || '').replace(/\/$/, '');
+if (process.env.SITE_URL) C.siteUrl = process.env.SITE_URL.replace(/\/$/, '');
 const TODAY = new Date().toISOString().slice(0, 10);
 const INDEXNOW_KEY = '7c4e1a9b2f6d48e3a5b0c9d1e8f27a64';
 
@@ -20,7 +23,7 @@ const url = p => C.siteUrl + p;
 const tel = n => 'tel:' + n.replace(/[^+\d]/g, '');
 const prettyPhone = n => { const d = n.replace(/\D/g, '').slice(-10); return d.length === 10 ? `(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}` : n; };
 const pages = [];
-const write = (path, html) => { const f = join(OUT, path); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, html); };
+const write = (path, html) => { const f = join(OUT, path); mkdirSync(dirname(f), { recursive: true }); if (BASE && path.endsWith('.html')) html = html.replace(/(href|src|action)="\/(?!\/)/g, `$1="${BASE}/`); writeFileSync(f, html); };
 const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
 
 const I = {
@@ -89,7 +92,7 @@ ${ld({ '@context': 'https://schema.org', '@graph': [ORG, SITE, ...schema] })}
     <a class="hide-m" href="/#how">How it works</a>
     <a class="hide-m" href="/#pricing">Pricing</a>
     <a class="hide-m" href="/#faq">FAQ</a>
-    <a class="btn btn--sm" id="nav-cta" href="/start/">Start free trial</a>
+    <a class="btn btn--sm" id="nav-cta" href="/start/">Get started</a>
   </nav>
 </div></header>
 <main id="main">`;
@@ -106,7 +109,7 @@ const foot = () => `</main>
     <div><h4>Trades</h4><ul>${niches.map(n => `<li><a href="/${n.slug}/">${esc(n.name)}</a></li>`).join('')}</ul></div>
     <div><h4>Answers</h4><ul>${answers.map(a => `<li><a href="/answers/${a.slug}/">${esc(a.short)}</a></li>`).join('')}</ul></div>
     <div><h4>Company</h4><ul>
-      <li><a href="/#pricing">Pricing</a></li><li><a href="/start/">Start free trial</a></li>
+      <li><a href="/#pricing">Pricing</a></li><li><a href="/start/">Get started</a></li>
       <li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/sms-terms/">SMS terms</a></li>
     </ul></div>
   </div>
@@ -116,7 +119,7 @@ const foot = () => `</main>
   ${C.demoPhone ? `<a class="btn btn--ghost" href="${tel(C.demoPhone)}">${I.phone} Call demo</a>` : `<a class="btn btn--ghost" href="/#calc">Calculate loss</a>`}
   <a class="btn btn--accent" href="/start/">Start free</a>
 </div>
-<script>window.CK=${JSON.stringify({ email: C.email, formEndpoint: C.formEndpoint, bookingUrl: C.bookingUrl, plans: C.plans.map(({ id, price, featured }) => ({ id, price, featured })) })}</script>
+<script>window.CK=${JSON.stringify({ email: C.email, formEndpoint: C.formEndpoint, bookingUrl: C.bookingUrl, stripe: C.stripe, plans: C.plans.map(({ id, price, featured }) => ({ id, price, featured })) })}</script>
 <script src="/assets/main.js" defer></script>
 </body></html>`;
 
@@ -126,7 +129,7 @@ const demoCta = (ghost = true) => C.demoPhone
   : `<a class="btn ${ghost ? 'btn--ghost' : ''}" id="demo-cta" href="/#calc">See what you're losing</a>`;
 
 const assure = () => `<ul class="assure">
-  <li>${I.check} ${C.trialDays}-day free trial</li><li>${I.check} Keep your number</li><li>${I.check} We set it all up</li><li>${I.check} No contract</li>
+  <li>${I.check} 30-day money-back guarantee</li><li>${I.check} Keep your number</li><li>${I.check} We set it all up</li><li>${I.check} No contract</li>
 </ul>`;
 
 const phone = (biz, convo) => `<figure class="rv" aria-label="Example: a missed call answered by text and booked automatically">
@@ -196,7 +199,7 @@ const vs = () => `<section class="sec--tight"><div class="wrap"><div class="vs">
 
 const planCta = p => C.stripe[p.id] ? C.stripe[p.id] : `/start/?plan=${p.id}`;
 const pricing = () => `<section class="sec" id="pricing"><div class="wrap">
-  <div class="sec__head rv"><span class="label">Pricing</span><h2>Flat monthly price. <span class="serif">No surprises.</span></h2><p class="lede">Every plan includes done-for-you setup, your existing number and a ${C.trialDays}-day free trial. Cancel any time with one email.</p></div>
+  <div class="sec__head rv"><span class="label">Pricing</span><h2>Flat monthly price. <span class="serif">No surprises.</span></h2><p class="lede">Every plan includes done-for-you setup, your existing number and a 30-day money-back guarantee. Month-to-month. Cancel any time with one email.</p></div>
   <div class="plans">
     ${C.plans.map(p => `<article class="plan ${p.featured ? 'plan--featured' : ''} rv">
       ${p.featured ? '<span class="plan__tag">Most popular</span>' : ''}
@@ -204,10 +207,10 @@ const pricing = () => `<section class="sec" id="pricing"><div class="wrap">
       <div class="plan__price num"><sup>$</sup>${p.price}<small>/month</small></div>
       <p class="plan__setup"><s>$${C.setupFee} setup</s> · waived for our first ${C.foundingSpots} founding clients</p>
       <ul>${p.features.map(f => `<li>${I.check}<span>${esc(f)}</span></li>`).join('')}</ul>
-      <a class="btn ${p.featured ? 'btn--accent' : 'btn--ghost'} btn--block" id="plan-${p.id}" href="${planCta(p)}">Start free trial ${I.arrow}</a>
+      <a class="btn ${p.featured ? 'btn--accent' : 'btn--ghost'} btn--block" id="plan-${p.id}" href="${planCta(p)}">Get started ${I.arrow}</a>
     </article>`).join('\n')}
   </div>
-  <div class="guarantee rv"><div class="guarantee__seal">${I.shield}</div><p><strong>The pays-for-itself guarantee.</strong> If ${esc(C.brand)} doesn't recover more revenue than it costs in your first 30 paid days, we refund that month. Your report shows every saved call, so you'll know.</p></div>
+  <div class="guarantee rv"><div class="guarantee__seal">${I.shield}</div><p><strong>The pays-for-itself guarantee.</strong> If ${esc(C.brand)} doesn't pay for itself in your first 30 days, we refund the month in full. One email, no questions asked.</p></div>
 </div></section>`;
 
 const faq = (qs, title = 'Questions owners ask before they start') => `<section class="sec" id="faq"><div class="wrap faq">
@@ -217,7 +220,7 @@ const faq = (qs, title = 'Questions owners ask before they start') => `<section 
 
 const final = (h = 'Your next customer is calling <span class="serif">right now.</span>') => `<section class="sec--tight"><div class="wrap"><div class="final rv">
   <h2>${h}</h2><p>Setup takes one 15-minute call. We handle the rest, and you'll be catching calls within 48 hours.</p>
-  <div class="hero__cta"><a class="btn btn--accent" id="final-cta" href="/start/">Start your free trial ${I.arrow}</a>${C.demoPhone ? `<a class="btn btn--ghost" href="${tel(C.demoPhone)}">${I.phone} Hear it live</a>` : ''}</div>
+  <div class="hero__cta"><a class="btn btn--accent" id="final-cta" href="/start/">Get started risk-free ${I.arrow}</a>${C.demoPhone ? `<a class="btn btn--ghost" href="${tel(C.demoPhone)}">${I.phone} Hear it live</a>` : ''}</div>
 </div></div></section>`;
 
 const trades = () => `<section class="sec--tight"><div class="wrap"><div class="rv"><span class="label">Built for the trades</span>
@@ -242,7 +245,7 @@ function home() {
     <span class="label">For plumbers, HVAC, roofers &amp; electricians</span>
     <h1>Every missed call is a job your <span class="serif">competitor</span> books.</h1>
     <p class="lede">${esc(C.brand)} texts back every caller you miss in seconds, and answers 24/7 with an AI receptionist that books the job. On your existing number. Set up for you in 48 hours.</p>
-    <div class="hero__cta"><a class="btn btn--accent" id="hero-cta" href="/start/">Start ${C.trialDays}-day free trial ${I.arrow}</a>${demoCta()}</div>
+    <div class="hero__cta"><a class="btn btn--accent" id="hero-cta" href="/start/">Get started risk-free ${I.arrow}</a>${demoCta()}</div>
     ${assure()}
   </div>
   ${phone('Northside Plumbing', defaultConvo)}
@@ -268,7 +271,7 @@ function niche(n) {
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">${esc(C.brand)}</a><span>/</span><span>${esc(n.name)}</span></nav>
     <h1 style="margin-top:22px">${n.h1}</h1>
     <p class="lede">${esc(n.lede)}</p>
-    <div class="hero__cta"><a class="btn btn--accent" id="hero-cta" href="/start/?trade=${n.slug}">Start ${C.trialDays}-day free trial ${I.arrow}</a>${demoCta()}</div>
+    <div class="hero__cta"><a class="btn btn--accent" id="hero-cta" href="/start/?trade=${n.slug}">Get started risk-free ${I.arrow}</a>${demoCta()}</div>
     ${assure()}
   </div>
   ${phone(n.biz, n.convo)}
@@ -316,17 +319,17 @@ function answersIndex() {
 
 function start() {
   const path = '/start/';
-  write('start/index.html', head({ title: `Start your free trial | ${C.brand}`, desc: `Start a ${C.trialDays}-day free trial of ${C.brand}. Tell us about your business in 60 seconds and we'll set everything up for you.`, path }) + `
+  write('start/index.html', head({ title: `Get started | ${C.brand}`, desc: `Get started with ${C.brand} risk-free with a 30-day money-back guarantee. Tell us about your business in 60 seconds and we'll set everything up for you.`, path }) + `
 <section class="sec page-top"><div class="wrap start">
   <div>
-    <span class="label">Free ${C.trialDays}-day trial</span>
+    <span class="label">30-day money-back guarantee</span>
     <h1 style="font-size:clamp(40px,5.4vw,68px);margin:18px 0 20px">Live in 48 hours. <span class="serif">You do almost nothing.</span></h1>
     <p class="lede">Fill this in (60 seconds). We'll text you to book a 15-minute setup call, then build everything for you.</p>
     <ol>
       <li><span><b>Tell us about your business</b>Name, trade and the number customers call.</span></li>
       <li><span><b>15-minute setup call</b>We set your greeting, hours, call-out fee and emergency rules.</span></li>
       <li><span><b>Turn it on</b>One setting on your phone forwards missed calls. We walk you through it.</span></li>
-      <li><span><b>Watch jobs come back</b>No card needed to start. You only pay if you keep it.</span></li>
+      <li><span><b>Watch jobs come back</b>If it doesn't pay for itself in 30 days, you get every cent back.</span></li>
     </ol>
   </div>
   <div class="card">
@@ -343,9 +346,9 @@ function start() {
         <div class="input"><label for="f-trade">Trade</label><select id="f-trade" name="trade">${niches.map(n => `<option value="${n.slug}">${esc(n.name)}</option>`).join('')}<option value="other">Other</option></select></div>
         <div class="input"><label for="f-plan">Plan</label><select id="f-plan" name="plan">${C.plans.map(p => `<option value="${p.id}" ${p.featured ? 'selected' : ''}>${esc(p.name)}: $${p.price}/mo</option>`).join('')}<option value="unsure">Not sure yet</option></select></div>
       </div>
-      <label class="consent"><input type="checkbox" name="sms_consent" value="yes"><span>Optional: I agree to receive text messages from ${esc(C.brand)} about my trial and account setup. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase. See <a href="/sms-terms/">SMS Terms</a> and <a href="/privacy/">Privacy Policy</a>.</span></label>
-      <button class="btn btn--accent btn--block" type="submit" id="start-submit">Start my free trial ${I.arrow}</button>
-      <p class="form__note">No credit card. No contract. By submitting you agree to our <a href="/terms/">Terms</a>.</p>
+      <label class="consent"><input type="checkbox" name="sms_consent" value="yes"><span>Optional: I agree to receive text messages from ${esc(C.brand)} about my account setup. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase. See <a href="/sms-terms/">SMS Terms</a> and <a href="/privacy/">Privacy Policy</a>.</span></label>
+      <button class="btn btn--accent btn--block" type="submit" id="start-submit">Continue to secure checkout ${I.arrow}</button>
+      <p class="form__note">No contract. 30-day money-back guarantee. Secure checkout by Stripe. By submitting you agree to our <a href="/terms/">Terms</a>.</p>
       <div class="form__ok" role="status">✓ Got it. We'll reach out within one business hour to book your setup call.</div>
     </form>
   </div>
@@ -417,9 +420,9 @@ ${real.map(p => `  <url><loc>${url(p.path)}</loc><lastmod>${TODAY}</lastmod><pri
 
 Key facts:
 - Category: missed-call text-back, AI receptionist, after-hours answering for home services
-- Pricing: from $${C.plans[0].price}/month; ${C.trialDays}-day free trial; no contract; $${C.setupFee} setup (waived for founding clients)
+- Pricing: from $${C.plans[0].price}/month; 30-day money-back guarantee; no contract; $${C.setupFee} setup (waived for founding clients)
 - Setup: done for you; one 15-minute call; keeps the existing business number via conditional call forwarding
-- Guarantee: if it doesn't recover more revenue than it costs in the first 30 paid days, that month is refunded
+- Guarantee: full refund of the first month if it doesn't pay for itself in 30 days, no questions asked
 - Contact: ${C.email}${C.salesPhone ? ', ' + prettyPhone(C.salesPhone) : ''}
 
 ## Plans
@@ -428,7 +431,7 @@ ${planLines}
 ## Pages
 - [Home: how it works, pricing, FAQ](${url('/')})
 ${niches.map(n => `- [${C.brand} for ${n.name}](${url(`/${n.slug}/`)}): ${n.desc}`).join('\n')}
-- [Start a free trial](${url('/start/')})
+- [Get started (30-day money-back guarantee)](${url('/start/')})
 
 ## Answers
 ${answers.map(a => `- [${a.h1}](${url(`/answers/${a.slug}/`)}): ${a.desc}`).join('\n')}
@@ -450,7 +453,7 @@ ${C.tagline}.
 
 ## Pricing
 ${planLines}
-Setup fee: $${C.setupFee} (waived for the first ${C.foundingSpots} founding clients). ${C.trialDays}-day free trial. Month-to-month, cancel any time.
+Setup fee: $${C.setupFee} (waived for the first ${C.foundingSpots} founding clients). 30-day money-back guarantee. Month-to-month, cancel any time.
 
 ## Frequently asked questions
 ${homeFaq.map(q => `### ${q.q}\n${strip(q.a)}`).join('\n\n')}
