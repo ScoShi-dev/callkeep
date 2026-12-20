@@ -1,0 +1,90 @@
+# Callkeep: full reference
+
+Missed-call text-back and AI receptionist for home service businesses.
+
+## What it does
+1. A customer calls a home service business and the owner can't answer.
+2. Within 5 seconds, Callkeep sends the caller a friendly text from the business's number. On the Growth and Pro plans, an AI receptionist answers the call live instead.
+3. The caller is qualified (problem, address, urgency) and booked into the owner's calendar. Emergencies are forwarded to the owner's or on-call tech's cell.
+4. Happy customers automatically receive a Google review request.
+5. Each month the owner receives a report listing every recovered call and booked job.
+
+## Pricing
+- Starter: $297/month. Never lose a caller to voicemail again. Includes: Instant text-back on every missed call; Two-way texting from one simple inbox; Automatic Google review requests; Works on your existing number.
+- Growth: $597/month. A receptionist that answers 24/7 and books the job. Includes: Everything in Starter; 24/7 AI receptionist that answers live; Qualifies, quotes your call-out fee, books; Emergency calls forwarded to your cell; Monthly “jobs recovered” report.
+- Pro: $997/month. Your whole front desk, handled. Includes: Everything in Growth; Google Business Profile managed weekly; Review replies written for you; Website speed & health monitoring; Priority same-day changes.
+Setup fee: $497 (waived for the first 5 founding clients). 14-day free trial. Month-to-month, cancel any time.
+
+## Frequently asked questions
+### Do I need a new phone number?
+No. You keep the number on your trucks, website and Google profile. We turn on conditional call forwarding, a free setting every carrier supports, so only calls you don't answer come to Callkeep. It takes about two minutes and we walk you through it.
+
+### How much work is setup for me?
+One 15-minute call. We ask about your services, hours, service area, call-out fee and how you handle emergencies, then build and test everything for you. AI answering can go live the same day. Text-back goes live once carriers approve business texting, usually within 1–7 days.
+
+### Will customers know it’s AI? Will it sound robotic?
+It sounds natural and friendly, and it introduces itself as the assistant for your business. We never pretend it’s a person. Most callers just care that someone answered and booked them. You pick the voice and approve the script before anything goes live.
+
+### What happens with emergencies?
+You set the rules. For example: “burst pipe” or “no heat” forwards straight to your cell or on-call tech, while routine jobs get booked. You get a text summary of every conversation either way.
+
+### Is there a contract?
+No. It's month-to-month after your 14-day free trial. Cancel by replying to any email. No forms, no retention calls.
+
+### What if it doesn’t make me money?
+Then you shouldn’t pay for it. If it doesn’t recover more revenue than it costs in your first 30 paid days, we refund that month. Your monthly report shows every saved call and booked job, so the math is never a guess.
+
+### Do I have to learn new software?
+No. Summaries and replies come to your phone by text. There’s an optional app and inbox if you want to reply from one place, but you never have to open it.
+
+### Is texting my callers legal?
+Yes. We only reply to people who just called you, every message identifies your business, and anyone can reply STOP. We register your texting with US carriers (A2P 10DLC) so messages are delivered and compliant.
+
+### Are there per-call or per-minute fees?
+Your monthly price is flat. Growth and Pro include 500 AI receptionist minutes a month, which covers most 1–10 truck shops. If you ever go over, extra minutes are $0.20 each and we’ll tell you before it happens.
+
+### Does it work with my scheduling software?
+It books into Google Calendar or Outlook out of the box, and can hand jobs to Jobber, Housecall Pro or ServiceTitan via their booking links or integrations. Tell us what you use on the setup call.
+
+## Industries
+### Plumbers
+Burst pipes and leaking water heaters don’t wait for a callback. Callkeep replies to every missed call in seconds, books the job, and rings emergencies straight through to you.
+- Q: Can it tell an emergency from a routine job? A: Yes. You choose the trigger words: burst, flooding, sewage, no water, gas smell. Those calls forward to your cell or on-call tech instantly. Drips and quotes get booked into your next open slot.
+- Q: Can it quote my trip charge? A: Yes. It can state your diagnostic or trip fee and service area so you only get jobs worth driving to.
+
+### HVAC
+In peak season your phones ring nonstop and your techs are on roofs. Callkeep answers, qualifies and books every caller, so heat waves and cold snaps fill your calendar, not your competitor’s.
+- Q: Can it book maintenance plans and tune-ups too? A: Yes. It can offer your seasonal tune-up or membership plan to callers and book them into slow periods.
+- Q: Can it handle a flood of calls during a heat wave? A: Yes. The AI receptionist answers unlimited calls at the same time. Nobody gets a busy signal.
+
+### Roofers
+You can’t answer from a roof, and storm season brings more calls than any office can handle. Callkeep replies instantly, qualifies the lead and books the inspection.
+- Q: Can it ask about insurance claims? A: Yes. It can ask whether the damage is storm-related and whether they’ve filed a claim, then flag those leads for you.
+- Q: Can it schedule inspections for different crews? A: Yes. It books into a shared calendar or individual estimators’ calendars based on your rules.
+
+### Electricians
+Panel upgrades, EV chargers, outages: callers want an answer now. Callkeep responds to every missed call instantly and books the job while you finish the one you’re on.
+- Q: Can it screen for jobs we don’t do? A: Yes. Tell it what you don’t handle, like commercial work or certain areas, and it will politely decline or refer those callers.
+- Q: Can it send photos to me? A: Yes. Callers can text photos of panels or problems, and they land in your summary.
+
+### Garage Door
+A car trapped in the garage is an emergency, and garage door customers rarely call twice. Callkeep answers and books every caller, day or night.
+- Q: Can it upsell openers or maintenance? A: Yes. It can mention current offers, like a tune-up with any spring repair, when it books.
+- Q: Does it work with Google Local Services Ads? A: Yes. Missed LSA calls get an instant reply, which protects the leads you’re paying for.
+
+## Research
+### Missed call statistics for home service businesses (2026)
+Home service businesses answer only about 52% of inbound calls with a live person, and HVAC companies just 34% (Invoca, 2026). Up to 85% of callers who don’t get through won’t call back (CallRail, 2025), and fewer than 3% of callers sent to voicemail leave a message (Invoca, 2024).
+The numbers at a glance StatisticFigureSource Home service calls answered by a person52%Invoca benchmarks via ReVerb (2026) HVAC calls answered by a person34%Invoca benchmarks via ReVerb (2026) Callers who won’t call back after no answerUp to 85%CallRail (2025) via MegaWebVision Callers sent to voicemail who leave a message (observed)Under 3%Centro (Invoca 2024 & CallRail 2025) Consumers who say they leave voicemails (survey)42%Centro (Invoca 2024 & CallRail 2025) Small-business calls unanswered (85 businesses, 30 days)62%411 Locals study (2016) via Ainora What these numbers mean The widely quoted “62% of calls go unanswered” comes from a small 2016 study of 85 businesses. The larger current dataset is Invoca’s analysis of tens of millions of home service calls, which found about half are answered by a person. Either way, a home service business typically misses somewhere between one in three and one in two calls. Voicemail does not catch them. Observed data shows fewer than 3% of callers sent to voicemail leave a message, even though 42% of consumers say they would. The gap between what people say and what they do is why voicemail feels like it works but doesn’t. How to calculate your own loss Missed calls per week × 4.33 × average job value × the share of callers who would have booked = monthly revenue lost. A plumber missing 8 calls a week at a $450 average ticket and a 45% booking rate loses roughly $7,000 a month. Try the missed-revenue calculator with your own numbers. How businesses fix it Missed-call text-back: an automatic text within seconds keeps the caller engaged.AI receptionist: answers every call live, 24/7, and books the job.Answering service: human operators, but usually priced per minute and limited to taking messages.
+
+### What is missed-call text-back?
+Missed-call text-back is an automation that sends a text message to anyone whose call a business misses, usually within 5 seconds. The text comes from the business’s own number, invites the caller to explain what they need, and keeps the lead engaged instead of letting them call a competitor.
+How it works A customer calls your business number and you don’t answer.Your carrier forwards the unanswered call to the text-back system (conditional call forwarding).The system instantly texts the caller: “Sorry we missed you, how can we help?”The conversation continues by text: you, your office or an AI assistant can reply and book the job. Why it works Most callers who reach voicemail hang up without leaving a message, and up to 85% won’t call back (CallRail (2025) via MegaWebVision). A text arrives while they’re still holding their phone, before they dial the next business. What it costs OptionTypical costWho sets it up DIY software$20–$300/monthYou Done-for-you service$300–$1,500 setup + monthlyProvider Callkeep Starter$297/month, setup includedCallkeep Is it legal? Replying to someone who just called you is generally treated as a conversational message. In the US, business texting must be registered with carriers (A2P 10DLC), messages should identify the business, and recipients must be able to reply STOP. This is general information, not legal advice.
+
+### AI receptionist vs. answering service: which is better for home services?
+For most home service businesses, an AI receptionist is faster and cheaper than a traditional answering service: it answers every call instantly 24/7, handles unlimited calls at once, and can book jobs directly, typically for $150–$600 a month all-in. Human answering services usually take messages and bill by the minute.
+Side-by-side AI receptionistAnswering serviceVoicemail Answers 24/7YesUsuallyNo Simultaneous callsUnlimitedLimited by staffn/a Books the jobYes, into your calendarOften only takes a messageNo Typical pricing$150–$600/mo (RevSquared AI pricing comparison (2026))Per-minute or per-call billingFree Knows your prices &amp; service areaYes, trained on your businessScript-dependentNo Feels humanNatural voice, discloses it’s an assistantYesNo When an answering service still makes sense If your calls need deep empathy or complex judgment (for example, medical triage), a trained human may be the right choice. For booking service calls, quoting call-out fees and catching after-hours emergencies, AI is usually faster and cheaper. The best of both Many businesses combine an AI receptionist for every call with instant forwarding of true emergencies to the owner or on-call tech. That’s how Callkeep’s Growth plan works.
+
+### How much does a missed call cost a home service business?
+A missed call costs a home service business its average job value multiplied by the chance that caller would have booked, typically $150–$400 per missed call for plumbing and HVAC, and $2,000+ for roofing. Missing 8 calls a week often adds up to $5,000–$10,000 in lost revenue every month.
+The formula Cost per missed call = average job value × booking rate. Monthly loss = missed calls per week × 4.33 × cost per missed call. Worked examples TradeAvg jobBooking rateCost per missed call8 missed/week → monthly Plumbing$45045%$203$7,015 HVAC$65040%$260$9,006 Electrical$90040%$360$12,470 Garage door$38050%$190$6,582 Roofing$8,00025%$2,000$69,280 These are illustrative inputs. Use the calculator with your own numbers. This also ignores lifetime value: a customer you win today often brings repeat work and referrals for years. Why the loss is bigger than it looks Most callers who aren’t answered never call back (CallRail (2025) via MegaWebVision), and very few leave a voicemail (Centro (Invoca 2024 & CallRail 2025)). If you pay for ads or Google Local Services leads, a missed call also wastes the money you spent to make the phone ring.
