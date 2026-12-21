@@ -117,7 +117,7 @@ const foot = () => `</main>
 </div></footer>
 <div class="mcta" aria-hidden="false">
   ${C.demoPhone ? `<a class="btn btn--ghost" href="${tel(C.demoPhone)}">${I.phone} Call demo</a>` : `<a class="btn btn--ghost" href="/#calc">Calculate loss</a>`}
-  <a class="btn btn--accent" href="/start/">Start free</a>
+  <a class="btn btn--accent" href="/start/">Get started</a>
 </div>
 <script>window.CK=${JSON.stringify({ email: C.email, formEndpoint: C.formEndpoint, bookingUrl: C.bookingUrl, stripe: C.stripe, plans: C.plans.map(({ id, price, featured }) => ({ id, price, featured })) })}</script>
 <script src="/assets/main.js" defer></script>
@@ -147,6 +147,19 @@ const phone = (biz, convo) => `<figure class="rv" aria-label="Example: a missed 
   <figcaption class="phone__caption">Real flow · replies in under 5 seconds</figcaption>
 </figure>`;
 
+// 100 calls → 34 answered, 10 call back later, 56 lost to a competitor
+const dots = () => Array.from({ length: 100 }, (_, i) => `<i class="d ${i < 34 ? 'd--a' : i < 44 ? 'd--b' : 'd--g'}" style="--i:${i}"></i>`).join('');
+const leak = () => `<section class="sec" aria-label="Where your calls go"><div class="wrap"><div class="leak rv">
+  <div class="leak__head"><span class="label">Out of every 100 calls to an HVAC company</span><h2>56 jobs go to <span class="serif">someone else.</span></h2></div>
+  <div class="leak__grid" role="img" aria-label="Of 100 calls, 34 are answered, 10 call back, 56 call a competitor">${dots()}</div>
+  <ul class="leak__key">
+    <li><i class="d d--a"></i><b class="num">34</b> answered</li>
+    <li><i class="d d--b"></i><b class="num">10</b> call back later</li>
+    <li><i class="d d--g"></i><b class="num">56</b> call your competitor</li>
+  </ul>
+  <p class="leak__src">Sources: <a href="https://reverbico.com/blog/home-services-call-answering-statistics/" rel="noopener">Invoca 2026</a> (34% of HVAC calls answered) · <a href="https://megawebvision.com/insights/missed-call-statistics" rel="noopener">CallRail 2025</a> (85% of missed callers don't call back)</p>
+</div></div></section>`;
+
 const stats = () => `<section class="sec--tight" aria-label="Why it matters"><div class="wrap"><div class="stats rv">
   <div class="stat"><div class="stat__n num">52<em>%</em></div><p>of calls to home service businesses are answered by a person. For HVAC it's just 34%.</p><cite>Invoca call benchmarks, Jul 2026 · <a href="https://reverbico.com/blog/home-services-call-answering-statistics/" rel="noopener">source</a></cite></div>
   <div class="stat"><div class="stat__n num">85<em>%</em></div><p>of callers who don't reach you won't call back. They call the next company on Google.</p><cite>CallRail, 2025 · <a href="https://megawebvision.com/insights/missed-call-statistics" rel="noopener">source</a></cite></div>
@@ -168,34 +181,38 @@ const calcBlock = (n = {}) => `<section class="sec" id="calc"><div class="wrap">
         <div class="calc__row"><span>Recover just 1 in 4 of those</span><b class="num" id="o-back">$0</b></div>
         <div class="calc__row"><span>Growth plan pays for itself after</span><b class="num" id="o-even">1 job</b></div>
       </div>
-      <a class="btn btn--accent btn--block" id="calc-cta" href="/start/">Stop the leak: start free ${I.arrow}</a>
+      <a class="btn btn--accent btn--block" id="calc-cta" href="/start/">Stop the leak ${I.arrow}</a>
     </div>
   </div>
 </div></section>`;
 
-const how = () => `<section class="sec" id="how"><div class="wrap">
+const HOW = {
+  hvac: ['Sorry we missed you! What\'s going on with your system?', 'AC not cooling · Smyrna'],
+  plumbing: ['Sorry we missed you! What\'s leaking?', 'Water heater leak · Decatur'],
+  roofing: ['Sorry we missed you! Is this storm damage or a leak?', 'Roof leak · Marietta'],
+  electrical: ['Sorry we missed you! What\'s going on with the power?', 'Breaker keeps tripping · Roswell'],
+  'garage-door': ['Sorry we missed you! Is the door stuck open or closed?', 'Broken spring · Alpharetta'],
+};
+const how = (k = 'hvac') => `<section class="sec" id="how"><div class="wrap">
   <div class="sec__head rv"><span class="label">How it works</span><h2>You keep working. <span class="serif">We catch</span> every call.</h2></div>
-  <div class="steps rv">
-    <div class="step"><span class="step__n">01 — MISSED</span><h3>A customer calls. You can't pick up.</h3><p>You're under a sink, on a roof, or asleep. Nothing changes on your side: same number, same phone.</p><span class="step__time">0 sec</span></div>
-    <div class="step"><span class="step__n">02 — ANSWERED</span><h3>They get a text, or a live answer.</h3><p>A friendly text goes out instantly. On Growth, an AI receptionist picks up, asks the right questions and quotes your call-out fee.</p><span class="step__time">&lt; 5 sec</span></div>
-    <div class="step"><span class="step__n">03 — BOOKED</span><h3>The job lands on your calendar.</h3><p>You get a text summary: name, address, problem, time. Emergencies ring straight through to you.</p><span class="step__time">~ 2 min</span></div>
-  </div>
+  <ol class="flow rv">
+    <li class="flow__step"><div class="flow__art"><div class="art-call"><span class="art-ring"></span><span class="art-ring art-ring--2"></span><span class="art-ico">${I.phone}</span></div><span class="pill pill--miss">${I.missed} Missed · 6:41 PM</span></div>
+      <span class="flow__t num">0 sec</span><h3>You can't pick up</h3><p>Same number. Nothing changes for you.</p></li>
+    <li class="flow__step"><div class="flow__art"><p class="bub bub--out art-bub">${esc(HOW[k][0])}</p><span class="pill">AI answers or texts back</span></div>
+      <span class="flow__t num">&lt; 5 sec</span><h3>We answer instantly</h3><p>By voice or text, 24/7.</p></li>
+    <li class="flow__step"><div class="flow__art"><div class="art-lead"><b>New job · Maria G.</b><span>${esc(HOW[k][1])}</span><span>Tue 8–10 AM</span></div><span class="pill pill--ok">${I.cal} Booked</span></div>
+      <span class="flow__t num">~ 2 min</span><h3>You get the job</h3><p>Details texted to you. Emergencies ring through.</p></li>
+  </ol>
 </div></section>`;
 
-const vs = () => `<section class="sec--tight"><div class="wrap"><div class="vs">
-  <div class="vs__col vs__col--before rv"><h3>Today</h3><ul>
-    <li>${I.x}<span>Calls go to voicemail. Fewer than 1 in 30 callers leave a message.</span></li>
-    <li>${I.x}<span>You call back an hour later. They've already booked someone else.</span></li>
-    <li>${I.x}<span>Nights and weekends, your best leads go to whoever answers.</span></li>
-    <li>${I.x}<span>You pay for ads and Google calls, then miss the calls they bring.</span></li>
-  </ul></div>
-  <div class="vs__col vs__col--after rv"><h3>With ${esc(C.brand)}</h3><ul>
-    <li>${I.check}<span>Every missed caller gets a reply in seconds, 24/7/365.</span></li>
-    <li>${I.check}<span>Jobs are qualified and booked while you're still on the last one.</span></li>
-    <li>${I.check}<span>Happy customers get a review request automatically.</span></li>
-    <li>${I.check}<span>A monthly report shows exactly which jobs we saved you.</span></li>
-  </ul></div>
-</div></div></section>`;
+const lane = (cls, title, nodes) => `<div class="lane lane--${cls} rv"><span class="lane__title">${title}</span><ol class="lane__track">${nodes.map(([t, s], i) => `<li class="node${i === nodes.length - 1 ? ' node--end' : ''}"><b>${t}</b>${s ? `<span>${s}</span>` : ''}</li>`).join('')}</ol></div>`;
+const vs = () => `<section class="sec--tight"><div class="wrap">
+  <div class="sec__head rv"><span class="label">The difference</span><h2>Same call. <span class="serif">Two endings.</span></h2></div>
+  <div class="lanes">
+    ${lane('before', 'Today', [['Call', '6:41 PM'], ['Voicemail', 'they hang up'], ['Next company', 'on Google'], ['$0', 'job lost']])}
+    ${lane('after', `With ${esc(C.brand)}`, [['Call', '6:41 PM'], ['Answered', 'in 4 seconds'], ['Booked', 'Tue 8 AM'], ['+$450', 'job won']])}
+  </div>
+</div></section>`;
 
 const planCta = p => C.stripe[p.id] ? C.stripe[p.id] : `/start/?plan=${p.id}`;
 const pricing = () => `<section class="sec" id="pricing"><div class="wrap">
@@ -228,12 +245,12 @@ const trades = () => `<section class="sec--tight"><div class="wrap"><div class="
 
 // ── pages ─────────────────────────────────────────────────
 const defaultConvo = [
-  ['out', "Hi, this is Northside Plumbing. Sorry we missed you! We're on a job. What can we help with?", 900],
-  ['in', 'Water heater is leaking all over the garage', 1500],
+  ['out', "Hi, this is Peachtree Heating & Air. Sorry we missed you! We're on a job. What's going on?", 900],
+  ['in', "AC stopped blowing cold and it's 91 in here", 1500],
   ['typing', '', 500],
-  ['out', "Got it, we can get a tech out tomorrow 8–10am. What's the address?", 1300],
-  ['in', '1482 Oak Ridge Dr. Thank you!!', 1500],
-  ['ok', 'Booked · Tue 8 AM · $189 call-out', 1000],
+  ['out', "Ugh, sorry! We can have a tech there tomorrow 8–10am. What's the address?", 1300],
+  ['in', '1482 Oak Ridge Dr, Smyrna. Thank you!!', 1500],
+  ['ok', 'Booked · Tue 8 AM · $89 diagnostic', 1000],
 ];
 
 function home() {
@@ -242,18 +259,18 @@ function home() {
   write('index.html', head({ title, desc, path: '/', schema: [serviceLd(`${C.brand} missed-call text-back & AI receptionist`, 'Home service businesses'), faqLd(homeFaq)] }) + `
 <section class="hero"><div class="wrap hero__grid">
   <div>
-    <span class="label">For plumbers, HVAC, roofers &amp; electricians</span>
+    <span class="label">For HVAC, plumbing, roofing &amp; electrical</span>
     <h1>Every missed call is a job your <span class="serif">competitor</span> books.</h1>
-    <p class="lede">${esc(C.brand)} texts back every caller you miss in seconds, and answers 24/7 with an AI receptionist that books the job. On your existing number. Set up for you in 48 hours.</p>
+    <p class="lede">We answer every call you miss in seconds, 24/7, and book the job. Your number. We set it all up.</p>
     <div class="hero__cta"><a class="btn btn--accent" id="hero-cta" href="/start/">Get started risk-free ${I.arrow}</a>${demoCta()}</div>
     ${assure()}
   </div>
-  ${phone('Northside Plumbing', defaultConvo)}
+  ${phone('Peachtree Heating & Air', defaultConvo)}
 </div></section>
-${stats()}
+${leak()}
 ${how()}
-${calcBlock()}
 ${vs()}
+${calcBlock()}
 ${pricing()}
 ${trades()}
 ${faq(homeFaq)}
@@ -280,7 +297,7 @@ function niche(n) {
   <div class="sec__head rv"><span class="label">Sound familiar?</span><h2>${n.painH2}</h2></div>
   <div class="steps rv">${n.pains.map((p, i) => `<div class="step"><span class="step__n">0${i + 1}</span><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p></div>`).join('')}</div>
 </div></section>
-${how()}
+${how(HOW[n.slug] ? n.slug : 'hvac')}
 ${calcBlock(n.calc)}
 ${pricing()}
 ${faq(qs, `${esc(n.name)} owners ask`)}

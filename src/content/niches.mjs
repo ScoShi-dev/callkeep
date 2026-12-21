@@ -3,7 +3,7 @@ export const niches = [
   {
     slug: 'plumbing', name: 'Plumbers', audience: 'Plumbing companies',
     title: 'Missed-Call Text-Back & AI Answering for Plumbers | Callkeep',
-    desc: 'Plumbers miss calls under sinks and in crawlspaces. Callkeep texts every missed caller back in seconds and books the job 24/7, on your number. 14-day free trial.',
+    desc: 'Plumbers miss calls under sinks and in crawlspaces. Callkeep texts every missed caller back in seconds and books the job 24/7, on your number. 30-day money-back guarantee.',
     h1: 'You’re under a sink. Your next customer is <span class="serif">calling someone else.</span>',
     lede: 'Burst pipes and leaking water heaters don’t wait for a callback. Callkeep replies to every missed call in seconds, books the job, and rings emergencies straight through to you.',
     biz: 'Northside Plumbing',
@@ -31,7 +31,7 @@ export const niches = [
   {
     slug: 'hvac', name: 'HVAC', audience: 'HVAC contractors',
     title: 'Missed-Call Text-Back & AI Receptionist for HVAC Companies | Callkeep',
-    desc: 'HVAC companies answer just 34% of calls. Callkeep texts back every missed caller in seconds and books no-heat and no-AC calls 24/7. Keep your number. Free trial.',
+    desc: 'HVAC companies answer just 34% of calls. Callkeep texts back every missed caller in seconds and books no-heat and no-AC calls 24/7. Keep your number. Money-back guarantee.',
     h1: 'No heat at 2 a.m. means they book <span class="serif">whoever answers.</span>',
     lede: 'In peak season your phones ring nonstop and your techs are on roofs. Callkeep answers, qualifies and books every caller, so heat waves and cold snaps fill your calendar, not your competitor’s.',
     biz: 'Summit Heating & Air',
@@ -59,7 +59,7 @@ export const niches = [
   {
     slug: 'roofing', name: 'Roofers', audience: 'Roofing contractors',
     title: 'Missed-Call Text-Back & AI Answering for Roofers | Callkeep',
-    desc: 'Every missed roofing call can be a $10,000+ job. Callkeep texts back missed callers in seconds and books inspections 24/7, on your number. 14-day free trial.',
+    desc: 'Every missed roofing call can be a $10,000+ job. Callkeep texts back missed callers in seconds and books inspections 24/7, on your number. 30-day money-back guarantee.',
     h1: 'One missed call can be a <span class="serif">$12,000 roof.</span>',
     lede: 'You can’t answer from a roof, and storm season brings more calls than any office can handle. Callkeep replies instantly, qualifies the lead and books the inspection.',
     biz: 'Ridgeline Roofing',
@@ -87,7 +87,7 @@ export const niches = [
   {
     slug: 'electrical', name: 'Electricians', audience: 'Electrical contractors',
     title: 'Missed-Call Text-Back & AI Answering for Electricians | Callkeep',
-    desc: 'Electricians lose jobs to voicemail every day. Callkeep texts every missed caller back in seconds and books jobs 24/7 on your existing number. Free 14-day trial.',
+    desc: 'Electricians lose jobs to voicemail every day. Callkeep texts every missed caller back in seconds and books jobs 24/7 on your existing number. 30-day money-back guarantee.',
     h1: 'Your hands are in a panel. <span class="serif">Your phone isn’t.</span>',
     lede: 'Panel upgrades, EV chargers, outages: callers want an answer now. Callkeep responds to every missed call instantly and books the job while you finish the one you’re on.',
     biz: 'Brightline Electric',
@@ -115,7 +115,7 @@ export const niches = [
   {
     slug: 'garage-door', name: 'Garage Door', audience: 'Garage door companies',
     title: 'Missed-Call Text-Back & AI Answering for Garage Door Companies | Callkeep',
-    desc: 'Garage door emergencies go to whoever answers first. Callkeep texts back missed callers in seconds and books repairs 24/7. On your number. Free trial.',
+    desc: 'Garage door emergencies go to whoever answers first. Callkeep texts back missed callers in seconds and books repairs 24/7. On your number. Money-back guarantee.',
     h1: 'Stuck garage door? They’re calling <span class="serif">the next company.</span>',
     lede: 'A car trapped in the garage is an emergency, and garage door customers rarely call twice. Callkeep answers and books every caller, day or night.',
     biz: 'Precision Garage Doors',
