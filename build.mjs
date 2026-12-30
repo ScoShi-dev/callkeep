@@ -254,8 +254,8 @@ const defaultConvo = [
 ];
 
 function home() {
-  const title = `${C.brand}: Missed-Call Text-Back & AI Receptionist for Home Services`;
-  const desc = `Stop losing jobs to voicemail. ${C.brand} texts every missed caller back in seconds and answers 24/7 with an AI receptionist that books the job. On your number. Set up for you. From $${C.plans[0].price}/mo.`;
+  const title = `${C.brand}: Missed-Call Text-Back & AI Receptionist for Trades`;
+  const desc = `Stop losing jobs to voicemail. ${C.brand} answers every missed call in seconds, 24/7, and captures the job. Your number, set up for you. From $${C.plans[0].price}/mo.`;
   write('index.html', head({ title, desc, path: '/', schema: [serviceLd(`${C.brand} missed-call text-back & AI receptionist`, 'Home service businesses'), faqLd(homeFaq)] }) + `
 <section class="hero"><div class="wrap hero__grid">
   <div>

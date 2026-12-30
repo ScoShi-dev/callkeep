@@ -12,7 +12,7 @@ const S = {
 export const answers = [
   {
     slug: 'missed-call-statistics', short: 'Missed-call statistics', date: '2026-12-20',
-    title: 'Missed Call Statistics for Home Service Businesses (2026, Sourced)',
+    title: 'Missed Call Statistics for Home Service Businesses (2026)',
     h1: 'Missed call statistics for home service businesses (2026)',
     desc: 'How many calls home service businesses miss, how many callers never call back, and what it costs: every number with its source.',
     answer: '<b>Home service businesses answer only about 52% of inbound calls with a live person, and HVAC companies just 34%</b> (Invoca, 2026). Up to 85% of callers who don’t get through won’t call back (CallRail, 2025), and fewer than 3% of callers sent to voicemail leave a message (Invoca, 2024).',
@@ -41,7 +41,7 @@ export const answers = [
   },
   {
     slug: 'what-is-missed-call-text-back', short: 'What is missed-call text-back?', date: '2026-12-20',
-    title: 'What Is Missed-Call Text-Back? How It Works & What It Costs (2026)',
+    title: 'What Is Missed-Call Text-Back? How It Works & Costs (2026)',
     h1: 'What is missed-call text-back?',
     desc: 'Missed-call text-back automatically texts anyone whose call you miss, within seconds, so the lead doesn’t go to a competitor. How it works, costs and setup.',
     answer: '<b>Missed-call text-back is an automation that sends a text message to anyone whose call a business misses, usually within 5 seconds.</b> The text comes from the business’s own number, invites the caller to explain what they need, and keeps the lead engaged instead of letting them call a competitor.',
@@ -66,7 +66,7 @@ export const answers = [
   },
   {
     slug: 'ai-receptionist-vs-answering-service', short: 'AI receptionist vs answering service', date: '2026-12-20',
-    title: 'AI Receptionist vs Answering Service for Home Services (2026 Comparison)',
+    title: 'AI Receptionist vs Answering Service: 2026 Comparison',
     h1: 'AI receptionist vs. answering service: which is better for home services?',
     desc: 'A side-by-side comparison of AI receptionists and human answering services for plumbers, HVAC and roofers: cost, speed, booking and after-hours coverage.',
     answer: '<b>For most home service businesses, an AI receptionist is faster and cheaper than a traditional answering service</b>: it answers every call instantly 24/7, handles unlimited calls at once, and can book jobs directly, typically for $150–$600 a month all-in. Human answering services usually take messages and bill by the minute.',

@@ -56,5 +56,4 @@ export const config = {
   ],
   setupFee: 497,
   foundingSpots: 5,           // setup fee waived for the first N clients
-  trialDays: 14,
 };
